@@ -2,51 +2,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Loophole Universe</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<title>Loophole Universe</title>
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #000;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    .gif-container {
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background: #000;
+  overflow-x: hidden;
+}
 
-    .gif-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-  </style>
+body {
+  display: block;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+}
+</style>
 </head>
 
 <body>
 
-  <div class="gif-container">
-    <img
-      src="https://l00phol3.vercel.app/001_compressed.gif"
-      alt="Loophole Universe"
-    >
-  </div>
+<img
+  src="https://l00phol3.vercel.app/001_compressed.gif"
+  alt="Loophole Universe"
+/>
 
 </body>
 </html>
-
