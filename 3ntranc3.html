@@ -22,25 +22,89 @@ html, body {
 }
 
 body {
-  display: block;
+  padding-bottom: 75px;
 }
 
-img {
+/* Full-width comic */
+.comic img {
   display: block;
   width: 100%;
   height: auto;
-  max-width: none;
-  object-fit: contain;
+}
+
+/* Scroll instruction bubble */
+.scroll-bubble {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  color: black;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  z-index: 10;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.4);
+  transition: opacity 0.4s ease;
+}
+
+.scroll-bubble.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Bottom next button */
+.next-button {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 18px;
+  background: #111;
+  color: white;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  border-top: 1px solid #444;
+  z-index: 20;
+}
+
+.next-button:active {
+  background: #333;
 }
 </style>
 </head>
 
 <body>
 
-<img
-  src="https://l00phol3.vercel.app/001_compressed.gif"
-  alt="Loophole Universe"
-/>
+<div class="scroll-bubble" id="scrollBubble">
+  Scroll down to view ↓
+</div>
+
+<div class="comic">
+  <img
+    src="https://l00phol3.vercel.app/001_compressed.gif"
+    alt="Loophole Universe Comic"
+  >
+</div>
+
+<a class="next-button" href="NEXT-PAGE-URL">
+  NEXT →
+</a>
+
+<script>
+const bubble = document.getElementById("scrollBubble");
+
+window.addEventListener("scroll", function() {
+  if (window.scrollY > 20) {
+    bubble.classList.add("hidden");
+  }
+}, { passive: true });
+</script>
 
 </body>
 </html>
